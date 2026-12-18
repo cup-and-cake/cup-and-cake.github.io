@@ -231,6 +231,26 @@ input[type=date]::-webkit-date-and-time-value{margin:0;min-height:1.4em;text-ali
 [dir=ltr] input[type=date]::-webkit-date-and-time-value{text-align:left}
 .size input{display:inline;width:1px;height:1px;min-width:0}
 html[lang=ar] #langBtn{font:700 15px/1 Arial,"Helvetica Neue",sans-serif}
+
+/* mobile menu */
+section{scroll-margin-top:64px}
+#menuBtn,.menu{display:none}
+@media(max-width:900px){
+ #menuBtn{display:flex}
+ .menu:not([hidden]){display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:.4rem 1rem .8rem;animation:drop .25s ease-out}
+ .menu a{text-align:center;text-decoration:none;font-weight:700;padding:.8rem;border-bottom:1px solid var(--line)}
+ .menu a:last-child{border-bottom:0}
+}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}}
+
+/* extra fillings */
+.fills{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem}
+.fill{position:relative;cursor:pointer}
+.fill input{position:absolute;opacity:0;width:1px;height:1px;min-width:0}
+.fill span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem 1rem;border:2px solid var(--line);border-radius:999px;background:var(--surface);font-weight:500;line-height:1.25;transition:transform .15s}
+.fill input:checked+span{border-color:var(--gold);background:var(--cream);box-shadow:var(--shadow);font-weight:700}
+.fill input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.fill:active span{transform:scale(.94)}
 </style>
 
 <div id="root" dir="rtl" lang="ar">
@@ -242,8 +262,10 @@ html[lang=ar] #langBtn{font:700 15px/1 Arial,"Helvetica Neue",sans-serif}
   <div class="tools">
     <button class="ibtn" id="langBtn" type="button"></button>
     <button class="ibtn" id="themeBtn" type="button"><svg id="themeIcon" viewBox="0 0 24 24"></svg></button>
+    <button class="ibtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
-</div></header>
+</div>
+<nav class="menu" id="menu" aria-label="Mobile" hidden><a href="#cakes" data-i="nCakes"></a><a href="#desserts" data-i="nDesserts"></a><a href="#feedback" data-i="nFb"></a><a href="#how" data-i="nHow"></a><a href="#order" data-i="nOrder"></a></nav></header>
 
 <main id="top">
 <section class="hero"><div class="wrap">
@@ -294,6 +316,7 @@ html[lang=ar] #langBtn{font:700 15px/1 Arial,"Helvetica Neue",sans-serif}
     <div class="f"><label for="date" data-i="fDate"></label><input id="date" type="date" required><span class="err" id="dateErr" aria-live="polite"></span></div>
         <fieldset class="f full sizes"><legend data-i="fSize"></legend><div class="sizegrid" id="sizes"></div><span class="err" id="sizeErr" aria-live="polite"></span></fieldset>
     <div class="f full"><label for="flavor" data-i="fFlavor"></label><select id="flavor"></select></div>
+    <fieldset class="f full sizes"><legend data-i="fFill"></legend><div class="fills" id="fills"></div></fieldset>
     <div class="f full"><label for="idea" data-i="fIdea"></label><textarea id="idea"></textarea></div>
     <div class="f full"><label for="address" data-i="fAddr"></label><input id="address" required autocomplete="street-address"><span class="err" id="addrErr" aria-live="polite"></span></div>
     <div class="f full"><button class="btn" type="submit" data-i="fSubmit"></button></div>
@@ -345,10 +368,10 @@ ar:{
  fSize:"مقاس التورتة",fAddr:"عنوان توصيل الأوردر",phAddr:"المدينة، الشارع، رقم العمارة والشقة، وعلامة مميزة",errSize:"اختاري المقاس.",errAddr:"اكتبي العنوان اللي هيوصل عليه الأوردر.",lSize:"المقاس",lAddr:"العنوان",
  size:"مقاس",from:"يبدأ من",egp:"جنيه",other:"ديزيرت / محتاجة مساعدة في المقاس",
  serve:["من فرد لـ 2","من 3 لـ 4 أفراد","من 5 لـ 6 أفراد","من 7 لـ 8 أفراد","10 أفراد","12 فرد","14 فرد","16 فرد"],prev:"السابق",next:"التالي",
- fName:"اسمك",fOcc:"المناسبة",fDate:"تاريخ المناسبة",fPeople:"عدد الأفراد",fFlavor:"النكهة / الحشوة",fIdea:"الألوان أو فكرة التصميم",fSubmit:"جهّزي رسالة الطلب",
+ fName:"اسمك",fOcc:"المناسبة",fDate:"تاريخ المناسبة",fPeople:"عدد الأفراد",fFlavor:"الكيك",fFill:"الحشوات الإضافية (اختاري اللي تحبيه)",lFill:"الحشوات الإضافية",none:"بدون",fills:["نوتيلا","لوتس","وايت شوكليت","كيندر","كراميل","صوص فراولة","صوص مانجا","توبينج فراولة","توبينج بلوبيري","توبينج رازبيري","كمبوت أناناس","كمبوت خوخ","مكسرات"],fIdea:"الألوان أو فكرة التصميم",fSubmit:"جهّزي رسالة الطلب",
  phName:"سارة",phPeople:"مثال: 12",phIdea:"مثال: أبيض وذهبي مع كتابة «كل سنة وانتي طيبة»",
  occ:["عيد ميلاد","عيد ميلاد طفل","تخرج","خطوبة / زفاف","ذكرى سنوية","مناسبة أخرى"],
- flv:["فانيليا","شوكولاتة","ريد فيلفت","فراولة","لوتس","نكهة تانية (اكتبيها في التفاصيل)"],
+ flv:["شوكولاتة","فانيليا"],
  rReady:"رسالتك جاهزة",rSend:"أرسلي على واتساب",rCopy:"نسخ الرسالة",copied:"تم النسخ ✓",sel:"حددنا النص، انسخيه",
  errDate:"اختاري تاريخ المناسبة.",errMin:"الحجز بيكون قبل المناسبة بـ 7 أيام على الأقل. اختاري تاريخ بعد ",
  howEy:"طريقة الطلب",howH:"أربع خطوات بسيطة",
@@ -358,7 +381,7 @@ ar:{
  s4h:"استلمي أوردرك",s4p:"الأوردر بيوصلك على العنوان اللي تكتبيه في الطلب.",
  fbEy:"آراء العملاء",fbH:"كلام حلو من عميلاتنا",slot:"هنا تظهر صورة رأي عميلة",
  ctH:"يلا نحلّي مناسبتك سوا",ctP:"كلمينا على واتساب وتابعينا على السوشيال.",foot:"Cup&Cake · الحجز قبل المناسبة بـ 7 أيام",
- msgHi:"هاي مريومه، عايزة أحجز من Cup&Cake 🎂",lName:"الاسم",lOcc:"المناسبة",lDate:"تاريخ المناسبة",lPeople:"عدد الأفراد",lFlavor:"النكهة/الحشوة",lIdea:"الألوان/فكرة التصميم",na:"غير محدد",
+ msgHi:"هاي مريومه، عايزة أحجز من Cup&Cake 🎂",lName:"الاسم",lOcc:"المناسبة",lDate:"تاريخ المناسبة",lPeople:"عدد الأفراد",lFlavor:"الكيك",lIdea:"الألوان/فكرة التصميم",na:"غير محدد",
  switch:"EN",switchLabel:"Switch to English",themeLabel:"تبديل الوضع الفاتح/الداكن",close:"إغلاق"},
 en:{
  nCakes:"Cakes",nDesserts:"Desserts",nOrder:"Order",nHow:"How to order",nFb:"Reviews",nOrderBtn:"Start your order",
@@ -370,10 +393,10 @@ en:{
  fSize:"Cake size",fAddr:"Delivery address",phAddr:"City, street, building, flat and a landmark",errSize:"Choose a size.",errAddr:"Enter the delivery address.",lSize:"Size",lAddr:"Address",
  size:"Size",from:"From",egp:"EGP",other:"Desserts / help me choose",
  serve:["Serves 1–2","Serves 3–4","Serves 5–6","Serves 7–8","Serves 10","Serves 12","Serves 14","Serves 16"],prev:"Previous",next:"Next",
- fName:"Your name",fOcc:"Occasion",fDate:"Event date",fPeople:"Number of guests",fFlavor:"Flavor / filling",fIdea:"Colors or design idea",fSubmit:"Prepare my order message",
+ fName:"Your name",fOcc:"Occasion",fDate:"Event date",fPeople:"Number of guests",fFlavor:"Cake",fFill:"Extra fillings (pick any)",lFill:"Extra fillings",none:"None",fills:["Nutella","Lotus","White chocolate","Kinder","Caramel","Strawberry sauce","Mango sauce","Strawberry topping","Blueberry topping","Raspberry topping","Pineapple compote","Peach compote","Nuts"],fIdea:"Colors or design idea",fSubmit:"Prepare my order message",
  phName:"Sara",phPeople:"e.g. 12",phIdea:"e.g. White and gold with “Happy Birthday” written on it",
  occ:["Birthday","Kids' birthday","Graduation","Engagement / Wedding","Anniversary","Other occasion"],
- flv:["Vanilla","Chocolate","Red velvet","Strawberry","Lotus","Another flavor (write it in the details)"],
+ flv:["Chocolate","Vanilla"],
  rReady:"Your message is ready",rSend:"Send on WhatsApp",rCopy:"Copy message",copied:"Copied ✓",sel:"Text selected, copy it",
  errDate:"Choose the event date.",errMin:"Bookings must be at least 7 days before the event. Choose a date on or after ",
  howEy:"How to order",howH:"Four simple steps",
@@ -383,7 +406,7 @@ en:{
  s4h:"Get your order",s4p:"Your order is delivered to the address you give us.",
  fbEy:"Reviews",fbH:"Kind words from our customers",slot:"A customer review screenshot goes here",
  ctH:"Let's sweeten your celebration",ctP:"Message us on WhatsApp and follow us on social media.",foot:"Cup&Cake · Book 7 days before your event",
- msgHi:"Hi Mariouma, I'd like to order from Cup&Cake 🎂",lName:"Name",lOcc:"Occasion",lDate:"Event date",lPeople:"Guests",lFlavor:"Flavor/filling",lIdea:"Colors/design idea",na:"Not specified",
+ msgHi:"Hi Mariouma, I'd like to order from Cup&Cake 🎂",lName:"Name",lOcc:"Occasion",lDate:"Event date",lPeople:"Guests",lFlavor:"Cake",lIdea:"Colors/design idea",na:"Not specified",
  switch:"عربي",switchLabel:"التبديل إلى العربية",themeLabel:"Toggle light/dark mode",close:"Close"}
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -440,6 +463,10 @@ $("#lb").addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTo
 addEventListener("keydown",e=>{if($("#lb").hidden)return;const r=document.documentElement.dir==="rtl";
   if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")lbMove(r?1:-1);if(e.key==="ArrowRight")lbMove(r?-1:1)});
 
+/* extra fillings */
+function paintFills(){const on=$$('input[name="fill"]:checked').map(x=>x.value);
+  $("#fills").innerHTML=T[lang].fills.map((x,i)=>`<label class="fill"><input type="checkbox" name="fill" value="${i}"${on.includes(String(i))?" checked":""}><span>${x}</span></label>`).join("")}
+
 /* sizes */
 const SIZES=[[12,280],[14,400],[16,500],[18,600],[20,700],[22,800],[24,900],[26,1000]];
 function paintSizes(){const t=T[lang],cur=$('input[name="size"]:checked')?.value;
@@ -460,7 +487,7 @@ function setLang(l){lang=l;const t=T[l],r=$("#root");
   $("#occasion").innerHTML=t.occ.map(x=>`<option>${x}</option>`).join("");$("#flavor").innerHTML=t.flv.map(x=>`<option>${x}</option>`).join("");
   if(oi>0)$("#occasion").selectedIndex=oi;if(fi>0)$("#flavor").selectedIndex=fi;
   $("#dateErr").textContent="";$("#result").hidden=true;
-  paintSizes();$("#address").placeholder=t.phAddr;$("#sizeErr").textContent=$("#addrErr").textContent="";
+  paintFills();paintSizes();$("#address").placeholder=t.phAddr;$("#sizeErr").textContent=$("#addrErr").textContent="";
   $("#lbPrev").setAttribute("aria-label",t.prev);$("#lbNext").setAttribute("aria-label",t.next);
   sliders.forEach(s=>{s.prev.setAttribute("aria-label",t.prev);s.next.setAttribute("aria-label",t.next)});
   paintFilters();applyFilter();paintFeedback();paintTheme();
@@ -487,7 +514,7 @@ $("#orderForm").addEventListener("submit",e=>{
   if(!name){$("#name").focus();ok=false}
   if(!ok)return;
   lastMsg=[t.msgHi,"",`${t.lName}: ${name}`,`${t.lOcc}: ${$("#occasion").value}`,`${t.lDate}: ${dateEl.value}`,
-    `${t.lSize}: ${sizeText(size)}`,`${t.lFlavor}: ${$("#flavor").value}`,`${t.lIdea}: ${$("#idea").value.trim()||t.na}`,`${t.lAddr}: ${address}`].join("\n");
+    `${t.lSize}: ${sizeText(size)}`,`${t.lFlavor}: ${$("#flavor").value}`,`${t.lFill}: ${$$('input[name="fill"]:checked').map(x=>t.fills[x.value]).join(lang==="ar"?"، ":", ")||t.none}`,`${t.lIdea}: ${$("#idea").value.trim()||t.na}`,`${t.lAddr}: ${address}`].join("\n");
   $("#msg").textContent=lastMsg;$("#waLink").href=`https://wa.me/${wa}?text=${encodeURIComponent(lastMsg)}`;
   $("#result").hidden=false;$("#result").scrollIntoView({behavior:"smooth",block:"nearest"});});
 $("#copyBtn").addEventListener("click",async()=>{const b=$("#copyBtn"),t=T[lang];
@@ -496,6 +523,12 @@ $("#copyBtn").addEventListener("click",async()=>{const b=$("#copyBtn"),t=T[lang]
   setTimeout(()=>b.textContent=t.rCopy,2500)});
 
 setLang(lang);
+const menu=$("#menu"),menuBtn=$("#menuBtn");
+const setMenu=o=>{menu.hidden=!o;menuBtn.setAttribute("aria-expanded",o);menuBtn.setAttribute("aria-label",lang==="ar"?"القائمة":"Menu")};
+setMenu(false);menuBtn.onclick=()=>setMenu(menu.hidden);
+menu.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+document.addEventListener("click",e=>{if(!e.target.closest(".top"))setMenu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
   $$(".head,.slider,.order .side,#orderForm,.steps li,.social").forEach(e=>{e.classList.add("reveal");io.observe(e)});
